@@ -1,18 +1,17 @@
-% option noyywrap
+%option noyywrap
 
-% {
+%{
 #include <stdio.h>
-% }
+%}
 
-% %
+%%
 
-"<html>"
-{
+"<html>" {
     printf("Tag encontrada: %s\n", yytext);
 }
 
-.|\n{
+.|\n {
     /* Ignora os demais caracteres */
 }
 
-% %
+%%
