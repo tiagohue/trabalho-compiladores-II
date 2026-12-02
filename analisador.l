@@ -17,6 +17,7 @@ int topo = -1;
 int total_pares = 0;
 long total_caracteres = 0;
 int linha_tem_conteudo = 0;
+int total_linhas = 0;
 
 void imprimir_indentacao(int nivel);
 void extrair_nome_tag(const char *tag, char *nome);

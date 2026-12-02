@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "analisador.h"
 
 extern FILE *yyin;
 
@@ -30,6 +31,14 @@ int main(int argc, char *argv[])
     }
 
     yylex();
+
+    printf("\nEstatísticas:\n");
+    printf("Quantidade de pares de tags HTML: %ld\n",
+           total_pares);
+    printf("Quantidade de linhas: %ld\n",
+           total_linhas);
+    printf("Quantidade de caracteres do conteúdo: %ld\n",
+           total_caracteres);
 
     if (argc == 2)
     {
