@@ -16,16 +16,39 @@ VALOR ({ASPAS_DUPLAS}|{ASPAS_SIMPLES}|[^[:space:]"'=<>]+)
 ATRIBUTO [[:space:]]+[a-zA-Z_:][a-zA-Z0-9:._-]*([[:space:]]*=[[:space:]]*{VALOR})?
 
 TAG_ABERTURA <{NOME}({ATRIBUTO})*[[:space:]]*/?>
-TAG_FECHAMENTO </{NOME}[[:space:]]>
+TAG_FECHAMENTO </{NOME}[[:space:]]*>
 
 %%
 
-"<html>" {
-    printf("Tag encontrada: %s\n", yytext);
+"<!--" {
+    BEGIN(COMENTARIO);
 }
 
-.|\n {
-    /* Ignora os demais caracteres */
+<COMENTARIO>"-->" {
+    BEGIN(INITIAL);
+}
+
+<COMENTARIO>\n {
+}
+
+<COMENTARIO>. {
+}
+
+"<!"[Dd][Oo][Cc][Tt][Yy][Pp][Ee][^>]*> {
+}
+
+TAG_ABERTURA {
+    printf("ABERTURA: %s\n", yytext);
+}
+
+TAG_FECHAMENTO {
+    printf("FECHAMENTO: %s\n", yytext);
+}
+
+[^<]+ {
+}
+
+"<" {
 }
 
 %%
