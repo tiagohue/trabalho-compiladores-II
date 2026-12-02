@@ -18,6 +18,8 @@ ATRIBUTO [[:space:]]+[a-zA-Z_:][a-zA-Z0-9:._-]*([[:space:]]*=[[:space:]]*{VALOR}
 TAG_ABERTURA <{NOME}({ATRIBUTO})*[[:space:]]*\/?>
 TAG_FECHAMENTO <\/{NOME}[[:space:]]*>
 
+TEXTO [^<]+
+
 %%
 
 "<!--" {
@@ -45,7 +47,10 @@ TAG_FECHAMENTO <\/{NOME}[[:space:]]*>
     printf("FECHAMENTO: %s\n", yytext);
 }
 
-[^<]+ {
+{TEXTO} {
+    printf("TEXTO: ");
+    fwrite(yytext, 1, yyleng, stdout);
+    printf("\n");
 }
 
 "<" {

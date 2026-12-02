@@ -12,5 +12,5 @@ Para isso copie o seguinte código:
 ```bash
 flex -o lex.yy.c analisador.l
 gcc -Wall -Wextra main.c lex.yy.c -o analisador -lfl
-./analisador teste/teste1.html
+./analisador testes/teste1.html
 ```
